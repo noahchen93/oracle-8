@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Global Military Power Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#101010] text-white overflow-x-hidden">
+    <div class="camo-background"></div>
+    <div class="content-wrapper">
+        <header class="site-header">
+            <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+                <div class="logo-container">
+                    <h1 class="text-2xl font-bold tracking-tight flex items-center">
+                        <span class="icon-wrapper mr-2">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </span>
+                        Global Military Power
+                    </h1>
+                </div>
+                <nav class="main-nav">
+                    <ul class="flex space-x-6">
+                        <li><a href="#overview" class="nav-link active">Overview</a></li>
+                        <li><a href="#countries" class="nav-link">Countries</a></li>
+                        <li><a href="#comparison" class="nav-link">Comparison</a></li>
+                        <li><a href="#database" class="nav-link">Database</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container mx-auto px-4 py-16">
+                    <div class="neumorphic-card max-w-5xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="hero-content">
+                                <h2 class="text-3xl md:text-4xl font-bold mb-4">Global Military Power Rankings 2025</h2>
+                                <p class="text-gray-300 mb-6">Comprehensive analysis of military strength, equipment, and capabilities of the top 10 global powers.</p>
+                                <div class="flex space-x-4">
+                                    <button class="neumorphic-button primary">
+                                        <i data-lucide="map" class="w-5 h-5 mr-2"></i>
+                                        Explore Map
+                                    </button>
+                                    <button class="neumorphic-button secondary">
+                                        <i data-lucide="bar-chart-2" class="w-5 h-5 mr-2"></i>
+                                        Compare Forces
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="world-map-container neumorphic-inset relative rounded-xl overflow-hidden">
+                                <div id="world-map" class="w-full h-[300px]">
+                                    <!-- World map visualization will be rendered here -->
+                                    <div class="map-placeholder flex justify-center items-center h-full">
+                                        <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_UgZWvP.json" background="transparent" speed="1" style="width: 100%; height: 300px;" loop autoplay></lottie-player>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top 10 Countries Section -->
+            <section id="countries" class="countries-section py-16">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title">Top 10 Military Powers</h2>
+                    <p class="section-description">Ranked by the Global Firepower Index based on over 60 factors including military capacity, financial stability, and geography.</p>
+                    
+                    <div class="country-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mt-10">
+                        <!-- Country cards generated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Equipment Comparison Section -->
+            <section id="comparison" class="comparison-section py-16">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title">Military Equipment Comparison</h2>
+                    <p class="section-description">Compare advanced military technologies from leading global powers.</p>
+                    
+                    <div class="category-tabs flex justify-center space-x-4 mb-10 mt-8">
+                        <button class="category-tab active" data-category="fighter">
+                            <i data-lucide="plane" class="w-5 h-5 mr-2"></i>
+                            Fighter Jets
+                        </button>
+                        <button class="category-tab" data-category="tank">
+                            <i data-lucide="truck" class="w-5 h-5 mr-2"></i>
+                            Main Battle Tanks
+                        </button>
+                        <button class="category-tab" data-category="carrier">
+                            <i data-lucide="anchor" class="w-5 h-5 mr-2"></i>
+                            Naval Carriers
+                        </button>
+                        <button class="category-tab" data-category="submarine">
+                            <i data-lucide="ship" class="w-5 h-5 mr-2"></i>
+                            Submarines
+                        </button>
+                    </div>
+                    
+                    <div class="equipment-comparison-container neumorphic-card p-0 overflow-hidden">
+                        <div class="equipment-header p-6 bg-[#191919] border-b border-[#333]">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xl font-bold">5th Generation Fighter Jets</h3>
+                                <div class="filters flex space-x-4">
+                                    <div class="filter-dropdown relative">
+                                        <button class="neumorphic-button micro">
+                                            <i data-lucide="filter" class="w-4 h-4 mr-2"></i>
+                                            Filter
+                                        </button>
+                                    </div>
+                                    <div class="view-toggle">
+                                        <button class="neumorphic-button micro active">
+                                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="neumorphic-button micro">
+                                            <i data-lucide="list" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="equipment-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+                            <!-- Fighter Jet Cards -->
+                            <div class="equipment-card p-6 border-r border-b border-[#333]">
+                                <div class="country-badge">
+                                    <span class="flag">🇺🇸</span>
+                                    <span class="country-name">USA</span>
+                                </div>
+                                <h4 class="card-title">F-35 Lightning II</h4>
+                                <div class="equipment-image my-4 rounded-lg overflow-hidden bg-[#0a0a0a] p-2">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/F-35A_flight_%28cropped%29.jpg/1200px-F-35A_flight_%28cropped%29.jpg" alt="F-35 Lightning II" class="w-full h-auto object-cover">
+                                </div>
+                                <div class="specs grid grid-cols-2 gap-2 text-sm">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Max Speed</span>
+                                        <span class="spec-value">Mach 1.6+</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Range</span>
+                                        <span class="spec-value">2,800 km</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Ceiling</span>
+                                        <span class="spec-value">15,240 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Weight</span>
+                                        <span class="spec-value">13,154 kg</span>
+                                    </div>
+                                </div>
+                                <button class="neumorphic-button full-width mt-4">View Details</button>
+                            </div>
+
+                            <div class="equipment-card p-6 border-r border-b border-[#333]">
+                                <div class="country-badge">
+                                    <span class="flag">🇨🇳</span>
+                                    <span class="country-name">China</span>
+                                </div>
+                                <h4 class="card-title">J-20 Mighty Dragon</h4>
+                                <div class="equipment-image my-4 rounded-lg overflow-hidden bg-[#0a0a0a] p-2">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/J-20_at_CCAS2022_%2820220827103426%29.jpg/1200px-J-20_at_CCAS2022_%2820220827103426%29.jpg" alt="J-20 Fighter" class="w-full h-auto object-cover">
+                                </div>
+                                <div class="specs grid grid-cols-2 gap-2 text-sm">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Max Speed</span>
+                                        <span class="spec-value">Mach 2.0</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Range</span>
+                                        <span class="spec-value">5,500 km</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Ceiling</span>
+                                        <span class="spec-value">20,000 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Weight</span>
+                                        <span class="spec-value">~19,000 kg</span>
+                                    </div>
+                                </div>
+                                <button class="neumorphic-button full-width mt-4">View Details</button>
+                            </div>
+
+                            <div class="equipment-card p-6 border-r border-b border-[#333]">
+                                <div class="country-badge">
+                                    <span class="flag">🇷🇺</span>
+                                    <span class="country-name">Russia</span>
+                                </div>
+                                <h4 class="card-title">Su-57 Felon</h4>
+                                <div class="equipment-image my-4 rounded-lg overflow-hidden bg-[#0a0a0a] p-2">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Sukhoi_Design_Bureau_-_51_%28modified%29.jpg/1200px-Sukhoi_Design_Bureau_-_51_%28modified%29.jpg" alt="Su-57 Fighter" class="w-full h-auto object-cover">
+                                </div>
+                                <div class="specs grid grid-cols-2 gap-2 text-sm">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Max Speed</span>
+                                        <span class="spec-value">Mach 2.0</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Range</span>
+                                        <span class="spec-value">3,500 km</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Ceiling</span>
+                                        <span class="spec-value">20,000 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Weight</span>
+                                        <span class="spec-value">18,000 kg</span>
+                                    </div>
+                                </div>
+                                <button class="neumorphic-button full-width mt-4">View Details</button>
+                            </div>
+
+                            <div class="equipment-card p-6 border-b border-[#333]">
+                                <div class="country-badge">
+                                    <span class="flag">🇬🇧</span>
+                                    <span class="country-name">UK</span>
+                                </div>
+                                <h4 class="card-title">F-35B Lightning II</h4>
+                                <div class="equipment-image my-4 rounded-lg overflow-hidden bg-[#0a0a0a] p-2">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/F-35B_Lightning_II_hovering.jpg/1200px-F-35B_Lightning_II_hovering.jpg" alt="F-35B Lightning II" class="w-full h-auto object-cover">
+                                </div>
+                                <div class="specs grid grid-cols-2 gap-2 text-sm">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Max Speed</span>
+                                        <span class="spec-value">Mach 1.6</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Range</span>
+                                        <span class="spec-value">1,670 km</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Ceiling</span>
+                                        <span class="spec-value">15,240 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Weight</span>
+                                        <span class="spec-value">14,700 kg</span>
+                                    </div>
+                                </div>
+                                <button class="neumorphic-button full-width mt-4">View Details</button>
+                            </div>
+                        </div>
+                        
+                        <div class="equipment-footer p-6 bg-[#191919] border-t border-[#333] flex justify-between items-center">
+                            <button class="neumorphic-button">
+                                <i data-lucide="plus" class="w-5 h-5 mr-2"></i>
+                                Add More
+                            </button>
+                            <button class="neumorphic-button primary">
+                                <i data-lucide="bar-chart-horizontal" class="w-5 h-5 mr-2"></i>
+                                Compare Selected
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Comparison Section -->
+            <section class="detailed-comparison-section py-16">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title">Head-to-Head Analysis</h2>
+                    <p class="section-description">Detailed performance comparison of similar-class military equipment.</p>
+                    
+                    <div class="comparison-container neumorphic-card mt-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div class="comparison-chart-container">
+                                <h3 class="text-xl font-bold mb-4">Performance Comparison</h3>
+                                <div class="chart-wrapper relative h-[400px]">
+                                    <canvas id="radarChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="comparison-details">
+                                <h3 class="text-xl font-bold mb-4">Capability Analysis</h3>
+                                <div class="comparison-table">
+                                    <div class="table-row header">
+                                        <div class="table-cell">Capability</div>
+                                        <div class="table-cell">F-35 (USA)</div>
+                                        <div class="table-cell">J-20 (China)</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">Stealth Technology</div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 95%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">Combat Radius</div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 70%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">Avionics Suite</div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 90%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 80%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">Weapons Capacity</div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">Maneuverability</div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 65%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="table-cell">
+                                            <div class="rating-bar">
+                                                <div class="rating-fill" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="comparison-summary mt-6">
+                                    <h4 class="font-semibold mb-2">Analysis Summary:</h4>
+                                    <p class="text-gray-300 text-sm">The F-35 excels in stealth technology and avionics integration, while the J-20 offers superior range and weapons capacity. Both aircraft represent cutting-edge 5th generation capabilities with different design philosophies reflecting national strategic priorities.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Military Database Section -->
+            <section id="database" class="database-section py-16">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title">Military Equipment Database</h2>
+                    <p class="section-description">Comprehensive information on global military capabilities by country and category.</p>
+                    
+                    <div class="database-filters flex flex-wrap gap-4 mt-10 mb-8">
+                        <div class="filter-group neumorphic-inset">
+                            <label>Country</label>
+                            <select class="neumorphic-select">
+                                <option value="all">All Countries</option>
+                                <option value="us">United States</option>
+                                <option value="ru">Russia</option>
+                                <option value="cn">China</option>
+                                <option value="in">India</option>
+                                <option value="kr">South Korea</option>
+                                <option value="gb">United Kingdom</option>
+                                <option value="jp">Japan</option>
+                                <option value="tr">Turkey</option>
+                                <option value="pk">Pakistan</option>
+                                <option value="it">Italy</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group neumorphic-inset">
+                            <label>Category</label>
+                            <select class="neumorphic-select">
+                                <option value="all">All Categories</option>
+                                <option value="fighter">Fighter Jets</option>
+                                <option value="tank">Main Battle Tanks</option>
+                                <option value="carrier">Aircraft Carriers</option>
+                                <option value="destroyer">Destroyers</option>
+                                <option value="submarine">Submarines</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group neumorphic-inset">
+                            <label>Generation</label>
+                            <select class="neumorphic-select">
+                                <option value="all">All Generations</option>
+                                <option value="5th">5th Generation</option>
+                                <option value="4th">4th Generation</option>
+                                <option value="3rd">3rd Generation</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group ml-auto">
+                            <button class="neumorphic-button primary">
+                                <i data-lucide="search" class="w-5 h-5 mr-2"></i>
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="database-table-container neumorphic-inset rounded-xl overflow-hidden">
+                        <table class="database-table w-full">
+                            <thead>
+                                <tr>
+                                    <th>Equipment Name</th>
+                                    <th>Type</th>
+                                    <th>Country</th>
+                                    <th>Quantity</th>
+                                    <th>Service Year</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>F-35A Lightning II</td>
+                                    <td>5th Gen Fighter</td>
+                                    <td>🇺🇸 United States</td>
+                                    <td>302</td>
+                                    <td>2015-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>J-20 Mighty Dragon</td>
+                                    <td>5th Gen Fighter</td>
+                                    <td>🇨🇳 China</td>
+                                    <td>210</td>
+                                    <td>2017-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>M1A2 Abrams</td>
+                                    <td>Main Battle Tank</td>
+                                    <td>🇺🇸 United States</td>
+                                    <td>2,645</td>
+                                    <td>1986-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Type 99A</td>
+                                    <td>Main Battle Tank</td>
+                                    <td>🇨🇳 China</td>
+                                    <td>1,000+</td>
+                                    <td>2011-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Nimitz-class</td>
+                                    <td>Aircraft Carrier</td>
+                                    <td>🇺🇸 United States</td>
+                                    <td>10</td>
+                                    <td>1975-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Liaoning (Type 001)</td>
+                                    <td>Aircraft Carrier</td>
+                                    <td>🇨🇳 China</td>
+                                    <td>1</td>
+                                    <td>2012-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Virginia-class</td>
+                                    <td>Nuclear Submarine</td>
+                                    <td>🇺🇸 United States</td>
+                                    <td>21</td>
+                                    <td>2004-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Type 095</td>
+                                    <td>Nuclear Submarine</td>
+                                    <td>🇨🇳 China</td>
+                                    <td>6</td>
+                                    <td>2017-Present</td>
+                                    <td><button class="view-btn">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination flex justify-center mt-8">
+                        <button class="neumorphic-button micro mr-2">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button class="neumorphic-button micro active mr-2">1</button>
+                        <button class="neumorphic-button micro mr-2">2</button>
+                        <button class="neumorphic-button micro mr-2">3</button>
+                        <button class="neumorphic-button micro">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer py-8 border-t border-[#333]">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="footer-about">
+                        <h3 class="text-xl font-bold mb-4">About The Data</h3>
+                        <p class="text-gray-400 text-sm">This resource provides comparative analysis of military equipment from leading global powers. Data is sourced from public records, research institutions, and defense publications. Last updated: April 2025.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                        <ul class="text-gray-400 text-sm space-y-2">
+                            <li><a href="#" class="hover:text-white transition">Military Glossary</a></li>
+                            <li><a href="#" class="hover:text-white transition">Technology Index</a></li>
+                            <li><a href="#" class="hover:text-white transition">Historical Timeline</a></li>
+                            <li><a href="#" class="hover:text-white transition">Country Profiles</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h3 class="text-xl font-bold mb-4">Stay Updated</h3>
+                        <p class="text-gray-400 text-sm mb-4">Receive updates when new equipment data is added.</p>
+                        <div class="newsletter-form flex">
+                            <input type="email" placeholder="Your email" class="neumorphic-input flex-grow mr-2">
+                            <button class="neumorphic-button primary">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom mt-8 pt-6 border-t border-[#333] flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 Global Military Equipment Database. All rights reserved.</p>
+                    <p class="text-gray-500 text-sm">Built with <a href="https://flowith.net" target="_blank" class="text-white hover:text-blue-400 transition">Flowith Oracle</a>.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Equipment Detail Modal (Hidden by default) -->
+        <div id="equipment-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center">
+            <div class="modal-overlay absolute inset-0 bg-black bg-opacity-75"></div>
+            <div class="modal-container neumorphic-card w-full max-w-4xl mx-auto z-50 overflow-y-auto max-h-[90vh]">
+                <div class="modal-header flex justify-between items-center p-6 border-b border-[#333]">
+                    <h3 class="text-2xl font-bold">F-35A Lightning II</h3>
+                    <button class="modal-close">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <div class="modal-content p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="equipment-images">
+                            <div class="main-image neumorphic-inset rounded-xl overflow-hidden mb-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/F-35A_flight_%28cropped%29.jpg/1200px-F-35A_flight_%28cropped%29.jpg" alt="F-35A Lightning II" class="w-full h-auto">
+                            </div>
+                            <div class="image-thumbnails grid grid-cols-4 gap-2">
+                                <div class="thumbnail neumorphic-inset rounded-lg overflow-hidden active">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/F-35A_flight_%28cropped%29.jpg/1200px-F-35A_flight_%28cropped%29.jpg" alt="F-35A Side View" class="w-full h-auto">
+                                </div>
+                                <div class="thumbnail neumorphic-inset rounded-lg overflow-hidden">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/F-35A_three-view.PNG/1200px-F-35A_three-view.PNG" alt="F-35A Schematic" class="w-full h-auto">
+                                </div>
+                                <div class="thumbnail neumorphic-inset rounded-lg overflow-hidden">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/F-35A_cockpit.jpeg" alt="F-35A Cockpit" class="w-full h-auto">
+                                </div>
+                                <div class="thumbnail neumorphic-inset rounded-lg overflow-hidden">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/F-35_Weapons_Bay.jpg/1200px-F-35_Weapons_Bay.jpg" alt="F-35A Weapons Bay" class="w-full h-auto">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="equipment-details">
+                            <div class="detail-section mb-6">
+                                <h4 class="font-bold text-lg mb-2">Specifications</h4>
+                                <div class="spec-grid grid grid-cols-2 gap-4">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Crew</span>
+                                        <span class="spec-value">1</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Length</span>
+                                        <span class="spec-value">15.4 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wingspan</span>
+                                        <span class="spec-value">10.7 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Height</span>
+                                        <span class="spec-value">4.33 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Empty Weight</span>
+                                        <span class="spec-value">13,154 kg</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Max. Takeoff Weight</span>
+                                        <span class="spec-value">29,900 kg</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Powerplant</span>
+                                        <span class="spec-value">Pratt & Whitney F135-PW-100</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Thrust</span>
+                                        <span class="spec-value">191 kN</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section mb-6">
+                                <h4 class="font-bold text-lg mb-2">Performance</h4>
+                                <div class="spec-grid grid grid-cols-2 gap-4">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Max Speed</span>
+                                        <span class="spec-value">Mach 1.6+</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Combat Radius</span>
+                                        <span class="spec-value">1,239 km</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Range</span>
+                                        <span class="spec-value">2,800 km</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Service Ceiling</span>
+                                        <span class="spec-value">15,240 m</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Rate of Climb</span>
+                                        <span class="spec-value">259 m/s</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">G-Limits</span>
+                                        <span class="spec-value">+9.0 g</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4 class="font-bold text-lg mb-2">Armament</h4>
+                                <div class="spec-list space-y-2">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Gun</span>
+                                        <span class="spec-value">1× 25 mm GAU-22/A cannon</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Hardpoints</span>
+                                        <span class="spec-value">6× external, 4× internal weapons stations</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Air-to-Air Missiles</span>
+                                        <span class="spec-value">AIM-120 AMRAAM, AIM-9X Sidewinder</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Air-to-Ground Weapons</span>
+                                        <span class="spec-value">AGM-158 JASSM, GBU-31 JDAM, GBU-39 SDB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="combat-roles mt-8">
+                        <h4 class="font-bold text-lg mb-4">Combat Roles & Capabilities</h4>
+                        <div class="roles-grid grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="role-card neumorphic-inset p-4 rounded-xl">
+                                <div class="role-icon mb-2">
+                                    <i data-lucide="shield" class="w-6 h-6"></i>
+                                </div>
+                                <h5 class="font-semibold mb-1">Air Superiority</h5>
+                                <p class="text-sm text-gray-400">Advanced stealth and missile capabilities for air-to-air combat.</p>
+                            </div>
+                            <div class="role-card neumorphic-inset p-4 rounded-xl">
+                                <div class="role-icon mb-2">
+                                    <i data-lucide="target" class="w-6 h-6"></i>
+                                </div>
+                                <h5 class="font-semibold mb-1">Strike Missions</h5>
+                                <p class="text-sm text-gray-400">Precision bombing capability with internal weapons carriage.</p>
+                            </div>
+                            <div class="role-card neumorphic-inset p-4 rounded-xl">
+                                <div class="role-icon mb-2">
+                                    <i data-lucide="radio" class="w-6 h-6"></i>
+                                </div>
+                                <h5 class="font-semibold mb-1">Electronic Warfare</h5>
+                                <p class="text-sm text-gray-400">Advanced sensor fusion and electronic warfare capabilities.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-history mt-8">
+                        <h4 class="font-bold text-lg mb-2">Development & Service History</h4>
+                        <p class="text-gray-300 mb-4">The F-35A Lightning II is a fifth-generation, single-seat, single-engine, all-weather stealth multirole combat aircraft designed for ground-attack and air superiority missions. It is part of the Joint Strike Fighter program, one of the most expensive military programs ever.</p>
+                        
+                        <div class="timeline mb-4">
+                            <div class="timeline-item flex">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">2001</span>
+                                    <div class="timeline-event">
+                                        <h6 class="font-semibold">JSF Program Begins</h6>
+                                        <p class="text-sm text-gray-400">Lockheed Martin awarded JSF contract.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item flex">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">2006</span>
+                                    <div class="timeline-event">
+                                        <h6 class="font-semibold">First Flight</h6>
+                                        <p class="text-sm text-gray-400">F-35 prototype completes first flight.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item flex">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">2015</span>
+                                    <div class="timeline-event">
+                                        <h6 class="font-semibold">USAF IOC</h6>
+                                        <p class="text-sm text-gray-400">F-35A achieves Initial Operational Capability with the USAF.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item flex">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">2018</span>
+                                    <div class="timeline-event">
+                                        <h6 class="font-semibold">First Combat Use</h6>
+                                        <p class="text-sm text-gray-400">Israeli F-35I aircraft first used in combat operations.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer p-6 border-t border-[#333] flex justify-between">
+                    <button class="neumorphic-button">
+                        <i data-lucide="bookmark" class="w-5 h-5 mr-2"></i>
+                        Save Data
+                    </button>
+                    <button class="neumorphic-button primary">
+                        <i data-lucide="bar-chart-2" class="w-5 h-5 mr-2"></i>
+                        Compare
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="backgrounds.js"></script>
+    <script src="country-data.js"></script>
+    <script src="weapon-data.js"></script>
+    <script src="comparison-tool.js"></script>
+    <script src="map-visualization.js"></script>
+    <script>
+        window.addEventListener("wheel", (e)=> {
+            const isPinching = e.ctrlKey
+            if(isPinching) e.preventDefault()
+        }, { passive: false })
+        
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Modal functionality
+        document.querySelectorAll('.view-btn, .neumorphic-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const modal = document.getElementById('equipment-modal');
+                if(modal) modal.classList.remove('hidden');
+            });
+        });
+        
+        document.querySelector('.modal-close')?.addEventListener('click', function() {
+            document.getElementById('equipment-modal').classList.add('hidden');
+        });
+        
+        document.querySelector('.modal-overlay')?.addEventListener('click', function() {
+            document.getElementById('equipment-modal').classList.add('hidden');
+        });
+        
+        // Initialize radar chart
+        const ctx = document.getElementById('radarChart');
+        if(ctx) {
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Stealth', 'Range', 'Avionics', 'Weapons', 'Maneuverability', 'Speed'],
+                    datasets: [
+                        {
+                            label: 'F-35 (USA)',
+                            data: [95, 70, 90, 75, 65, 80],
+                            fill: true,
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            borderColor: 'rgb(54, 162, 235)',
+                            pointBackgroundColor: 'rgb(54, 162, 235)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(54, 162, 235)'
+                        },
+                        {
+                            label: 'J-20 (China)',
+                            data: [85, 85, 80, 85, 75, 90],
+                            fill: true,
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            borderColor: 'rgb(255, 99, 132)',
+                            pointBackgroundColor: 'rgb(255, 99, 132)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(255, 99, 132)'
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            pointLabels: {
+                                color: 'rgba(255, 255, 255, 0.7)',
+                                font: {
+                                    size: 12,
+                                    family: 'Inter'
+                                }
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                color: 'rgba(255, 255, 255, 0.5)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'rgba(255, 255, 255, 0.9)',
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Dynamic country cards
+        const countryData = [
+            { rank: 1, name: "United States", flag: "🇺🇸", power: 0.0712, fighters: 1610, tanks: 4657, carriers: 11 },
+            { rank: 2, name: "Russia", flag: "🇷🇺", power: 0.0714, fighters: 1008, tanks: 1100, carriers: 1 },
+            { rank: 3, name: "China", flag: "🇨🇳", power: 0.0722, fighters: 1975, tanks: 6457, carriers: 3 },
+            { rank: 4, name: "India", flag: "🇮🇳", power: 0.1023, fighters: 580, tanks: 3700, carriers: 2 },
+            { rank: 5, name: "South Korea", flag: "🇰🇷", power: 0.1416, fighters: 414, tanks: 3754, carriers: 2 },
+            { rank: 6, name: "United Kingdom", flag: "🇬🇧", power: 0.1443, fighters: 137, tanks: 219, carriers: 2 },
+            { rank: 7, name: "Japan", flag: "🇯🇵", power: 0.1501, fighters: 253, tanks: 111, carriers: 4 },
+            { rank: 8, name: "Turkey", flag: "🇹🇷", power: 0.1661, fighters: 253, tanks: 2253, carriers: 1 },
+            { rank: 9, name: "Pakistan", flag: "🇵🇰", power: 0.1712, fighters: 362, tanks: 1850, carriers: 0 },
+            { rank: 10, name: "Italy", flag: "🇮🇹", power: 0.1919, fighters: 138, tanks: 200, carriers: 2 }
+        ];
+        
+        const countryCardsContainer = document.querySelector('.country-cards');
+        
+        if(countryCardsContainer) {
+            countryData.forEach(country => {
+                const card = document.createElement('div');
+                card.className = 'country-card neumorphic-card';
+                card.innerHTML = `
+                    <div class="country-rank">#${country.rank}</div>
+                    <div class="country-flag">${country.flag}</div>
+                    <h3 class="country-name">${country.name}</h3>
+                    <div class="power-index">
+                        <span class="label">Power Index:</span>
+                        <span class="value">${country.power}</span>
+                        <div class="power-bar">
+                            <div class="power-fill" style="width: ${(1 - country.power/0.20) * 100}%"></div>
+                        </div>
+                    </div>
+                    <div class="equipment-overview grid grid-cols-3 gap-2 mt-4">
+                        <div class="equipment-stat">
+                            <div class="stat-icon"><i data-lucide="plane" class="w-4 h-4"></i></div>
+                            <div class="stat-value">${country.fighters}</div>
+                            <div class="stat-label">Fighters</div>
+                        </div>
+                        <div class="equipment-stat">
+                            <div class="stat-icon"><i data-lucide="truck" class="w-4 h-4"></i></div>
+                            <div class="stat-value">${country.tanks}</div>
+                            <div class="stat-label">Tanks</div>
+                        </div>
+                        <div class="equipment-stat">
+                            <div class="stat-icon"><i data-lucide="anchor" class="w-4 h-4"></i></div>
+                            <div class="stat-value">${country.carriers}</div>
+                            <div class="stat-label">Carriers</div>
+                        </div>
+                    </div>
+                    <button class="neumorphic-button full-width mt-4">View Details</button>
+                `;
+                countryCardsContainer.appendChild(card);
+            });
+            
+            // Re-initialize Lucide icons for dynamically added content
+            lucide.createIcons();
+        }
+        
+        // Category tabs
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
